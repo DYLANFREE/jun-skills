@@ -2,7 +2,7 @@
 
 **把与 AI 一起工作的经验，变成可以复用的方法。**
 
-从理解问题开始，逐步公开研究、写作和工程协作中积累的方法。现在先交付一个：**clearme**。
+从理解问题开始，逐步公开研究、写作和工程协作中积累的方法。目前已提供 **clearme** 和 **savenow**。
 
 [选一个 Skill](#skills) · [看使用示例](#example) · [开始使用](#start) · [反馈](https://github.com/DYLANFREE/jun-skills/issues)
 
@@ -21,6 +21,7 @@
 | 你正在遇到什么 | 用哪个 | 会得到什么 |
 |---|---|---|
 | AI 说了很多，你仍不确定它理解的问题对不对 | [clearme](skills/clearme/SKILL.md) | 先对齐真实意图，用一两段人话说明核心问题和预期变化，暂不实施 |
+| 换一个会话或 AI，就要从头解释项目 | [savenow](skills/savenow/README.md) | 把目标、进展、决定与依据留在项目里，让接手者沿一个入口恢复 |
 
 给 AI 查找的目录：[skills.json](skills.json)。
 
@@ -33,6 +34,14 @@
 `clearme` 默认只讨论，不修改文件或改变外部状态。方向确认后，再由你提出下一步任务。
 
 一个简单问题可以直接问，已经明确的任务可以直接做；不必每次都加一道对齐流程。
+
+### savenow：换一个 AI，接着做
+
+工程持续了一段时间，资料和决定散在旧聊天里，新 AI 很容易重新讨论已经定下的事。Savenow 把工作记忆放回项目：当前状态保持简短，完整历史沿索引查找。
+
+保存时保留原件、事实和未知；接手时先恢复，再按当前任务与权限继续。它不会自动同步电脑，也不会继承旧的部署或操作许可。
+
+[用法与完整包](skills/savenow/README.md) · [实际保存与接手演练](skills/savenow/examples/first-save/README.md) · [流程图](skills/savenow/docs/workflow.svg)
 
 <a id="example"></a>
 
@@ -51,7 +60,7 @@ clearme，先别写方案，告诉我你理解我真正想解决的是什么。
 
 这样你能先判断它理解得对不对，再决定是否建设知识库。实际回答应该随材料变化，不必复述这段话。
 
-当前尚未收录经过公开确认的真实任务案例。后续案例会分别标明输入、实际产物、人类反馈和未验证部分。
+clearme 尚未收录经过公开确认的真实任务案例。savenow 已附合成项目的实际演练，输入、产物和验证边界分别保留。
 
 <a id="start"></a>
 
@@ -65,6 +74,8 @@ https://github.com/DYLANFREE/jun-skills/tree/main/skills/clearme
 
 只安装这一个完整文件夹。已有同名版本时先比较，保留我的自定义，不直接覆盖。
 ```
+
+想安装 savenow，可以使用它的[单项安装入口](skills/savenow/README.md#开始使用)。每次只安装你需要的方法。
 
 **2．需要对齐时，直接说。**
 
@@ -104,7 +115,7 @@ npx skills add DYLANFREE/jun-skills --skill clearme
 
 ## 关于与许可
 
-由 [woodfirewater / DYLANFREE](https://github.com/DYLANFREE) 从日常 AI 协作实践中整理。当前公开的 clearme 保留既有方法正文，首页只帮助理解和使用，不替代原件。
+由 [woodfirewater / DYLANFREE](https://github.com/DYLANFREE) 从日常 AI 协作实践中整理。clearme 与 savenow 各自保留完整方法包；首页帮助理解和选择，不替代方法原件。
 
 开源组织方式参考[花叔](https://github.com/alchaincyf/huashu-skills)与[数字生命卡兹克](https://github.com/KKKKhazix/khazix-skills)：按用途介绍，让人和 AI 都能找到入口。未复制他们的 Skill 实现。
 
@@ -112,4 +123,4 @@ npx skills add DYLANFREE/jun-skills --skill clearme
 
 ---
 
-English: Practical AI collaboration skills, starting with **clearme**: align on the real problem and explain it in plain language before taking action. The instructions are primarily in Chinese.
+English: Practical AI collaboration skills. **clearme** aligns on the real problem before action; **savenow** keeps project continuity in local files for the next session. The instructions are primarily in Chinese.

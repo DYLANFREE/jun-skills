@@ -12,7 +12,30 @@
       "license": "MIT",
       "language": "zh-CN",
       "dependencies": [],
-      "tags": ["理解对齐", "问题澄清", "自然表达"]
+      "tags": [
+        "理解对齐",
+        "问题澄清",
+        "自然表达"
+      ]
+    },
+    {
+      "name": "savenow",
+      "title": "换一个 AI，接着做",
+      "description": "把目标、当前进展、决定和依据留在项目文件中，保存原件，让新会话沿一个入口恢复。",
+      "path": "skills/savenow",
+      "entrypoint": "skills/savenow/SKILL.md",
+      "version": "0.1.0.0",
+      "license": "MIT",
+      "language": "zh-CN",
+      "dependencies": [
+        "Python >= 3.10 (standard-library inventory and validation scripts)"
+      ],
+      "tags": [
+        "项目续航",
+        "工程记忆",
+        "交接",
+        "本地文件"
+      ]
     }
   ]
 }

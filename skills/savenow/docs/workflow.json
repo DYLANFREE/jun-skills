@@ -1,0 +1,202 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Savenow：保存现在，让下一次接得上",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "skills/savenow/docs/workflow.html"
+  },
+  "lanes": [
+    {
+      "id": "save",
+      "label": "明确要求保存"
+    },
+    {
+      "id": "store",
+      "label": "项目文件保留"
+    },
+    {
+      "id": "resume",
+      "label": "新 AI 接手"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "evidence",
+    "write"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "save",
+      "col": 0,
+      "type": "external",
+      "label": "用户说保存",
+      "sublabel": "只授权连续记忆"
+    },
+    {
+      "id": "evidence",
+      "lane": "save",
+      "col": 1,
+      "type": "backend",
+      "label": "核对真实现场",
+      "sublabel": "现有资料与权限"
+    },
+    {
+      "id": "write",
+      "lane": "save",
+      "col": 2,
+      "type": "backend",
+      "label": "更新当前断点",
+      "sublabel": "保留证据与未知"
+    },
+    {
+      "id": "conflict",
+      "lane": "save",
+      "col": 3,
+      "type": "security",
+      "label": "保留冲突",
+      "sublabel": "受影响部分等待裁定"
+    },
+    {
+      "id": "entry",
+      "lane": "store",
+      "col": 0,
+      "type": "database",
+      "label": "唯一恢复入口",
+      "sublabel": "SAVENOW.md"
+    },
+    {
+      "id": "current",
+      "lane": "store",
+      "col": 1,
+      "type": "database",
+      "label": "简短当前视图",
+      "sublabel": "目标·进展·决定"
+    },
+    {
+      "id": "history",
+      "lane": "store",
+      "col": 2,
+      "type": "database",
+      "label": "完整历史与索引",
+      "sublabel": "旧记录可追溯"
+    },
+    {
+      "id": "resume",
+      "lane": "resume",
+      "col": 0,
+      "type": "backend",
+      "label": "从工程入口恢复",
+      "sublabel": "启动文件引路"
+    },
+    {
+      "id": "verify",
+      "lane": "resume",
+      "col": 1,
+      "type": "security",
+      "label": "复核当前权限",
+      "sublabel": "旧许可不自动延续"
+    },
+    {
+      "id": "action",
+      "lane": "resume",
+      "col": 2,
+      "type": "backend",
+      "label": "接上当前任务",
+      "sublabel": "在新请求范围内继续"
+    },
+    {
+      "id": "wait",
+      "lane": "resume",
+      "col": 3,
+      "type": "security",
+      "label": "说明断点并等待",
+      "sublabel": "没有新任务或缺授权"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "evidence",
+      "role": "main"
+    },
+    {
+      "from": "evidence",
+      "to": "write",
+      "label": "事实可整合",
+      "variant": "emphasis"
+    },
+    {
+      "from": "evidence",
+      "to": "conflict",
+      "label": "存在实质矛盾",
+      "variant": "security",
+      "role": "branch",
+      "route": "up-channel"
+    },
+    {
+      "from": "write",
+      "to": "current",
+      "label": "更新",
+      "variant": "emphasis"
+    },
+    {
+      "from": "write",
+      "to": "history",
+      "label": "保全原文"
+    },
+    {
+      "from": "entry",
+      "to": "current",
+      "label": "先读现在"
+    },
+    {
+      "from": "current",
+      "to": "history",
+      "label": "按需查历史"
+    },
+    {
+      "from": "entry",
+      "to": "resume",
+      "label": "引导阅读"
+    },
+    {
+      "from": "resume",
+      "to": "verify"
+    },
+    {
+      "from": "verify",
+      "to": "action",
+      "label": "任务与权限明确",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verify",
+      "to": "wait",
+      "label": "需要等待",
+      "variant": "security",
+      "role": "branch",
+      "route": "bottom-channel"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "文件各有职责",
+      "items": [
+        "PROJECT 保存长期底座；CHECKPOINT 说明当前工作。",
+        "MEMORY 保留决定与经验；INDEX 带路，历史原文不丢。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "保存与行动分开",
+      "items": [
+        "保存不授权部署、发消息或改业务。结构通过也不等于事实正确。",
+        "全工程历史整理需要另行明确要求；普通保存只处理本次替代的记录。"
+      ]
+    }
+  ]
+}
